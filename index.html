@@ -1,0 +1,281 @@
+<!--
+Sistema Prisional - Estrutura simples (HTML + CSS + JS)
+Arquivo único: salvar como index.html e abrir no navegador.
+Cor/estética: preto, vermelho, branco (conforme pedido).
+Este template é apenas frontend estático com áreas/sections que simulam páginas.
+--> 
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema Prisional - Protótipo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- LOGIN (página inicial) -->
+  <div id="page-login" class="login-wrapper" aria-hidden="false">
+    <div class="login-card card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div class="logo">AVOID</div>
+        <div>
+          <h2 style="color:var(--text)">Sistema Prisional</h2>
+          <p style="color:var(--muted);font-size:13px"></p>
+        </div>
+      </div>
+
+      <label style="font-size:13px;color:var(--muted)">Usuário</label>
+      <input id="input-user" placeholder="matrícula / e-mail" />
+      <label style="font-size:13px;color:var(--muted)">Senha</label>
+      <input id="input-pass" type="password" placeholder="********" />
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" id="btn-login">Entrar</button>
+        <button class="btn btn-ghost" onclick="fillDemo()">Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP (oculto até login) -->
+  <div id="app" class="app" style="display:none">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">AVOID</div>
+        <div>
+          <div style="font-weight:700">Sistema Prisional</div>
+          <div style="font-size:12px;color:var(--muted)">Painel Administrativo</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="ficha">Ficha do Detento</button>
+        <button data-view="cadastro">Cadastro de Detentos</button>
+        <button data-view="visitas">Visitas / Agendamento</button>
+        <button data-view="ocorrencias">Ocorrências</button>
+        <button data-view="mapa">Mapa de Celas</button>
+        <button data-view="portaria">Controle de Acesso</button>
+        <button data-view="enfermaria">Enfermaria</button>
+        <button data-view="escalas">Escalas / Plantões</button>
+        <button data-view="relatorios">Relatórios</button>
+        <button data-view="config">Configurações</button>
+        <button id="btn-logout" style="margin-top:12px;background:#1a1a1a;color:var(--muted);">Sair</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <strong id="header-title">Dashboard</strong>
+          <div style="font-size:13px;color:var(--muted)">Resumo da unidade</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="text-align:right;font-size:13px;color:var(--muted)">Usuário: <span id="user-name">Demo</span></div>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <!-- DASHBOARD -->
+        <div id="view-dashboard" class="view" style="display:block">
+          <div class="card">
+            <h1>Dashboard</h1>
+            <p>Visão geral: ocupação, ocorrências recentes e visitas do dia.</p>
+            <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+              <div class="card" style="flex:1;min-width:180px">Ocupação: <strong>78%</strong></div>
+              <div class="card" style="flex:1;min-width:180px">Visitas hoje: <strong>12</strong></div>
+              <div class="card" style="flex:1;min-width:180px">Ocorrências (24h): <strong>3</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Últimas ocorrências</h2>
+            <table><thead><tr><th>Hora</th><th>Tipo</th><th>Responsável</th></tr></thead>
+              <tbody id="tbl-ocorrencias">
+                <tr><td>08:12</td><td>Briga</td><td>Ag. Souza</td></tr>
+                <tr><td>05:30</td><td>Fuga - falso alarme</td><td>Ag. Lima</td></tr>
+              </tbody></table>
+          </div>
+        </div>
+
+        <!-- FICHA DO DETENTO -->
+        <div id="view-ficha" class="view" style="display:none">
+          <div class="card">
+            <h1>Ficha do Detento</h1>
+            <p>Pesquisa por número interno ou nome.</p>
+            <div style="display:flex;gap:12px;margin-top:12px">
+              <input id="search-ficha" placeholder="Buscar por nome / nº interno" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)" />
+              <button class="btn btn-primary" onclick="buscarFicha()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="card" id="ficha-result" style="display:none">
+            <h2 id="ficha-nome">Nome do Detento</h2>
+            <p id="ficha-info">Nº interno: 0001 • Cela: A-12 • Status: Contido</p>
+            <h3 style="margin-top:12px">Histórico de ocorrências</h3>
+            <table><thead><tr><th>Data</th><th>Ocorrência</th></tr></thead>
+              <tbody><tr><td>2025-10-10</td><td>Agressão</td></tr></tbody></table>
+          </div>
+        </div>
+
+        <!-- CADASTRO -->
+        <div id="view-cadastro" class="view" style="display:none">
+          <div class="card">
+            <h1>Cadastro de Detentos</h1>
+            <p>Formulário simples (front-end)</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+              <input placeholder="Nome completo" />
+              <input placeholder="Número interno" />
+              <input placeholder="Data de entrada" />
+              <input placeholder="Cela" />
+            </div>
+            <div style="margin-top:10px"><button class="btn btn-primary">Salvar</button></div>
+          </div>
+        </div>
+
+        <!-- VISITAS -->
+        <div id="view-visitas" class="view" style="display:none">
+          <div class="card">
+            <h1>Visitas / Agendamento</h1>
+            <p>Lista de visitas do dia e autorização.</p>
+            <table><thead><tr><th>Hora</th><th>Visitante</th><th>Autorizar</th></tr></thead>
+              <tbody>
+                <tr><td>09:00</td><td>Maria Silva</td><td><button class="btn btn-primary">Autorizar</button></td></tr>
+              </tbody></table>
+          </div>
+        </div>
+
+        <!-- OCORRÊNCIAS -->
+        <div id="view-ocorrencias" class="view" style="display:none">
+          <div class="card">
+            <h1>Ocorrências</h1>
+            <p>Registrar e visualizar ocorrências.</p>
+            <textarea placeholder="Descreva a ocorrência" style="width:100%;min-height:80px;background:transparent;border-radius:8px;padding:10px;border:1px solid rgba(255,255,255,0.04);color:var(--text)"></textarea>
+            <div style="margin-top:8px"><button class="btn btn-primary">Registrar</button></div>
+          </div>
+        </div>
+
+        <!-- MAPA DE CELAS -->
+        <div id="view-mapa" class="view" style="display:none">
+          <div class="card">
+            <h1>Mapa de Celas</h1>
+            <p>Visualização simplificada por módulo.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <div class="card" style="width:140px;text-align:center">Módulo A<br><small>72 vagas</small></div>
+              <div class="card" style="width:140px;text-align:center">Módulo B<br><small>60 vagas</small></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTARIA -->
+        <div id="view-portaria" class="view" style="display:none">
+          <div class="card">
+            <h1>Controle de Acesso / Portaria</h1>
+            <p>Logs de entrada/saída e biometria.</p>
+            <table><thead><tr><th>Horário</th><th>Usuário</th><th>Tipo</th></tr></thead>
+              <tbody><tr><td>07:00</td><td>Ag. Lima</td><td>Entrada</td></tr></tbody></table>
+          </div>
+        </div>
+
+        <!-- ENFERMARIA -->
+        <div id="view-enfermaria" class="view" style="display:none">
+          <div class="card">
+            <h1>Enfermaria / Saúde</h1>
+            <p>Registros médicos básicos.</p>
+            <table><thead><tr><th>Data</th><th>Nome</th><th>Motivo</th></tr></thead>
+              <tbody><tr><td>2025-10-01</td><td>João P.</td><td>Checkup</td></tr></tbody></table>
+          </div>
+        </div>
+
+        <!-- ESCALAS -->
+        <div id="view-escalas" class="view" style="display:none">
+          <div class="card">
+            <h1>Escalas e Plantões</h1>
+            <p>Grade de plantões</p>
+            <table><thead><tr><th>Data</th><th>Turno</th><th>Agente</th></tr></thead>
+              <tbody><tr><td>2025-11-10</td><td>06:00-14:00</td><td>Ag. Souza</td></tr></tbody></table>
+          </div>
+        </div>
+
+        <!-- RELATÓRIOS -->
+        <div id="view-relatorios" class="view" style="display:none">
+          <div class="card">
+            <h1>Relatórios</h1>
+            <p>Exportar dados (CSV / PDF) - placeholder.</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn btn-ghost">Exportar CSV</button>
+              <button class="btn btn-ghost">Exportar PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONFIG -->
+        <div id="view-config" class="view" style="display:none">
+          <div class="card">
+            <h1>Configurações</h1>
+            <p>Usuários, permissões e integrações.</p>
+            <div style="margin-top:10px"><button class="btn btn-primary">Gerenciar Usuários</button></div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Navegação simples entre views
+    const navButtons = document.querySelectorAll('.nav button[data-view]');
+    const views = document.querySelectorAll('.view');
+    const headerTitle = document.getElementById('header-title');
+    const userNameEl = document.getElementById('user-name');
+
+    function showView(name){
+      views.forEach(v=>v.style.display = (v.id === 'view-'+name) ? 'block' : 'none');
+      navButtons.forEach(b=>b.classList.toggle('active', b.dataset.view===name));
+      headerTitle.textContent = name.charAt(0).toUpperCase()+name.slice(1).replace('-', ' ');
+    }
+
+    navButtons.forEach(b=>b.addEventListener('click', ()=>showView(b.dataset.view)));
+
+    // Login (simulação)
+    document.getElementById('btn-login').addEventListener('click', ()=>{
+      const u = document.getElementById('input-user').value || 'Demo';
+      login(u);
+    });
+    document.getElementById('btn-logout').addEventListener('click', logout);
+
+    function login(user){
+      document.getElementById('page-login').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+      userNameEl.textContent = user;
+      // start on dashboard
+      showView('dashboard');
+    }
+    function logout(){
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('page-login').style.display = 'grid';
+      document.getElementById('input-pass').value = '';
+    }
+
+    function fillDemo(){
+      document.getElementById('input-user').value = 'demo.user';
+      document.getElementById('input-pass').value = 'demo';
+    }
+
+    // Busca de ficha (simulada)
+    function buscarFicha(){
+      const q = document.getElementById('search-ficha').value.trim();
+      if(!q) return alert('Digite nome ou número');
+      // demo: mostra resultado
+      document.getElementById('ficha-result').style.display = 'block';
+      document.getElementById('ficha-nome').textContent = q;
+      document.getElementById('ficha-info').textContent = 'Nº interno: 0023 • Cela: B-04 • Status: Contido';
+    }
+
+    // Inicialização mínima: se quiser abrir já logado para desenvolvimento
+    // login('dev.user');
+  </script>
+</body>
+</html>

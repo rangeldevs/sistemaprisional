@@ -1,0 +1,48 @@
+
+
+    /* Paleta: preto, vermelho, branco */
+    :root{
+      --bg:#000;
+      --card:#111;
+      --accent:#C40000;
+      --text:#fff;
+      --muted:#cfcfcf;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .app{display:flex;min-height:100vh}
+
+    /* Sidebar */
+    .sidebar{width:260px;background:linear-gradient(180deg,#080808, #0d0d0d);padding:18px;border-right:1px solid rgba(255,255,255,0.04)}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .logo{width:44px;height:44px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .nav{display:flex;flex-direction:column;gap:6px}
+    .nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:10px;border-radius:8px;cursor:pointer}
+    .nav button.active, .nav button:hover{background:var(--glass);color:var(--text)}
+
+    /* Main area */
+    .main{flex:1;display:flex;flex-direction:column}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.04)}
+    .content{padding:20px;flex:1;overflow:auto}
+
+    .card{background:var(--card);padding:16px;border-radius:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.03)}
+    h1,h2{margin:0 0 8px 0}
+    p{margin:0;color:var(--muted)}
+
+    /* Login */
+    .login-wrapper{display:grid;place-items:center;height:100vh}
+    .login-card{width:360px;background:linear-gradient(180deg,#0b0b0b, #141414);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .login-card input{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* Table simple */
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+    th{color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media(max-width:900px){.sidebar{display:none}.app{flex-direction:column}.login-wrapper{height:auto;padding:40px}}
+ 
